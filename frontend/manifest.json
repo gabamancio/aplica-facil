@@ -1,0 +1,17 @@
+{
+  "name": "Aprenda Fácil",
+  "short_name": "Aprenda Fácil",
+  "description": "Aulas passo a passo para aprender a usar WhatsApp, Facebook e Play Store.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdfcf7",
+  "theme_color": "#1b3f9c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

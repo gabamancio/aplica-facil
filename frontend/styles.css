@@ -1,0 +1,424 @@
+/* A ideia visual: uma folha de caderno. Pauta azul clara, margem vermelha, tinta de caneta azul,
+   e o círculo de "toque aqui" desenhado como a professora faz com a caneta vermelha. */
+
+:root {
+  --mesa: #dfe2e5;
+  --folha: #fdfcf7;
+  --pauta: #e3ecf5;
+  --pauta-forte: #b9cde3;
+  --margem: #f0b5b5;
+
+  --tinta: #1c2230;
+  --tinta-suave: #4d5567;
+
+  --azul: #1b3f9c;
+  --azul-escuro: #112a6d;
+  --azul-claro: #e7edfa;
+
+  --caneta: #c4202a;
+  --caneta-escura: #8c1520;
+  --caneta-clara: #fdeaea;
+
+  --certo: #1f7a4f;
+  --certo-claro: #e2f3ea;
+
+  --marca-texto: #ffe66d;
+
+  --serifa: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p, figure { margin: 0; }
+
+/* O app inteiro usa rem, então o botão "Aa" (que muda --escala) aumenta tudo junto. */
+html {
+  font-size: calc(100% * var(--escala, 1));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--mesa);
+  color: var(--tinta);
+  font: 500 1.15rem/1.6 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+
+:focus-visible { outline: .25rem solid var(--azul); outline-offset: .2rem; }
+[tabindex="-1"]:focus { outline: none; } /* títulos que recebem o foco ao trocar de tela */
+
+h1, h2 { font-family: var(--serifa); font-weight: 700; }
+h1 { font-size: 2rem; line-height: 1.2; }
+h2 { font-size: 1.6rem; line-height: 1.25; }
+
+.suave { color: var(--tinta-suave); }
+.texto { font-size: 1.2rem; line-height: 1.65; }
+
+/* A folha ------------------------------------------------------------- */
+
+.pagina {
+  position: relative;
+  width: min(100%, 34rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem 2.2rem; /* o lado esquerdo deixa lugar para a margem vermelha */
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  background-color: var(--folha);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 2px), var(--pauta) calc(2rem - 2px) 2rem);
+  border-inline: 1px solid var(--pauta-forte);
+}
+.pagina::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 1.3rem;
+  width: 2px;
+  background: var(--margem);
+}
+.pagina.com-rodape { padding-bottom: 11rem; }
+
+/* Não é uma caixa: só agrupa o conteúdo de uma tela. */
+.cartao { display: flex; flex-direction: column; gap: 1.1rem; }
+.cartao.centro { align-items: center; text-align: center; }
+.pagina > .cartao.centro { margin-block: auto; }
+
+/* Botões --------------------------------------------------------------- */
+
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: .75rem 1.25rem;
+  border-radius: .7rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-align: center;
+  transition: transform .08s ease;
+}
+.botao:active { transform: translateY(2px); }
+.botao:disabled { opacity: .6; cursor: default; }
+
+.botao-primario { background: var(--azul); color: #fff; box-shadow: 0 4px 0 var(--azul-escuro); }
+.botao-primario:active { box-shadow: 0 2px 0 var(--azul-escuro); }
+.botao-erro { background: var(--caneta); color: #fff; box-shadow: 0 4px 0 var(--caneta-escura); }
+.botao-erro:active { box-shadow: 0 2px 0 var(--caneta-escura); }
+.botao-contorno { background: var(--folha); color: var(--azul); border: 2px solid var(--azul); }
+.botao-texto {
+  width: auto;
+  align-self: center;
+  min-height: 3rem;
+  padding: .4rem .75rem;
+  color: var(--azul);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.botao-pequeno { width: auto; min-height: 2.9rem; padding: .35rem .9rem; font-size: 1.05rem; }
+.botao svg { width: 1.4rem; height: 1.4rem; flex: none; }
+
+/* Formulários ---------------------------------------------------------- */
+
+.campo { display: flex; flex-direction: column; gap: .35rem; width: 100%; text-align: left; }
+.campo label { font-size: 1.05rem; font-weight: 800; }
+.campo-linha { display: flex; gap: .5rem; }
+.campo-linha input { flex: 1; min-width: 0; }
+
+input {
+  width: 100%;
+  min-height: 3.6rem;
+  padding: .7rem 1rem;
+  border: 2px solid var(--tinta);
+  border-radius: .5rem;
+  background: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+input:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 .3rem var(--azul-claro); }
+
+.erro { min-height: 1.5rem; color: var(--caneta); font-weight: 800; text-align: left; }
+.centro .erro { text-align: center; }
+.aviso {
+  padding: .8rem 1rem;
+  border-left: .35rem solid var(--tinta);
+  background: var(--marca-texto);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Início: a lista de aulas é um índice -------------------------------- */
+
+.inicio-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; padding: .5rem 0; }
+.ajustes { display: flex; gap: .5rem; flex: none; }
+
+.secao-app { margin-top: 1.8rem; }
+.secao-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font: 700 1.5rem/1.2 var(--serifa); margin: 0 0 .5rem; }
+.secao-titulo small { font: 600 1rem var(--sans, inherit); color: var(--tinta-suave); }
+.lista-aulas { display: flex; flex-direction: column; border-top: 3px solid var(--tinta); }
+.aula-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem .5rem;
+  border-bottom: 2px dashed var(--pauta-forte);
+  background: var(--folha);
+  text-align: left;
+}
+.aula-item:active { background: var(--marca-texto); } /* apertou: o item fica marcado, como com um marca-texto */
+@media (hover: hover) { .aula-item:hover { background: var(--marca-texto); } }
+.aula-item .icone-app { width: 3.8rem; flex: none; }
+.aula-item .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.aula-item strong { font: 700 1.3rem/1.3 var(--serifa); }
+.aula-item small { font-size: 1rem; color: var(--tinta-suave); font-weight: 500; line-height: 1.4; }
+.aula-item .feita { color: var(--certo); font-weight: 800; }
+.aula-item .seta { width: 1.6rem; color: var(--tinta-suave); flex: none; }
+
+.barra { display: block; height: .55rem; margin-top: .45rem; border-radius: .3rem; background: var(--pauta-forte); overflow: hidden; }
+.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--azul); transition: width .4s ease; }
+
+/* Aula ----------------------------------------------------------------- */
+
+.aula-cabecalho { display: flex; flex-direction: column; gap: .75rem; }
+.aula-topo { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.aula-progresso { display: flex; flex-direction: column; gap: .35rem; }
+.aula-progresso p { font-size: 1rem; color: var(--tinta-suave); font-weight: 700; }
+.aula-progresso .barra { margin: 0; height: .75rem; }
+
+.acoes { display: flex; flex-direction: column; gap: .75rem; align-items: stretch; width: 100%; }
+.acoes-lado { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+.barra-de-ajustes { display: flex; justify-content: flex-end; }
+
+/* Os ícones são SVG sem tamanho próprio: sem isto eles transbordam a caixa e ficam cortados. */
+.icone-app, .icone-botao { display: block; }
+.icone-app svg, .icone-botao svg, .marcador-anel svg { display: block; width: 100%; height: auto; }
+.icone-botao { width: 1.4rem; flex: none; }
+.logo { width: 4.5rem; }
+.selo { width: 5.5rem; color: var(--certo); }
+
+/* Imagem do passo: a moldura lembra a tela de um celular ------------- */
+
+.imagem-passo {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 3px solid var(--tinta);
+  border-radius: 1.6rem;
+  background: #fff;
+}
+.imagem-passo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 52vh;
+  max-height: 52dvh;
+}
+
+.ilustracao {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 3px solid var(--tinta);
+  border-radius: 1.6rem;
+  background: var(--azul-claro);
+}
+.ilustracao .icone-app { width: min(30%, 7rem); }
+.imagem-passo, .ilustracao { scroll-margin-top: 1rem; }
+
+/* O círculo de caneta. O marcador é um ponto sem tamanho, na posição exata; o traço e o rótulo saem dele.
+   Vermelho quer dizer "toque aqui"; verde quer dizer "era este" (depois de responder uma pergunta). */
+.marcador { position: absolute; width: 0; height: 0; pointer-events: none; --cor: var(--caneta); }
+.marcador.tom-certo { --cor: var(--certo); }
+
+/* O tamanho do anel (--anel) é calculado em app.js a partir da largura da imagem. */
+.marcador-anel {
+  position: absolute;
+  left: calc(var(--anel, 5.6rem) / -2);
+  top: calc(var(--anel, 5.6rem) * -.35);
+  width: var(--anel, 5.6rem);
+  color: var(--cor);
+  transform: rotate(-5deg);
+}
+.anel-fundo, .anel-traco {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: desenhar .8s ease-out both; /* o traço se desenha uma vez, quando o círculo aparece */
+}
+.anel-fundo { stroke: #fff; stroke-width: 10; opacity: .9; }
+.anel-traco { stroke: currentColor; stroke-width: 5.5; }
+@keyframes desenhar { from { stroke-dashoffset: 1; } }
+
+.marcador-rotulo {
+  position: absolute;
+  left: 0; /* app.js acerta a posição para o rótulo não passar da borda da imagem */
+  width: max-content;
+  padding: .3rem .6rem;
+  border-radius: .35rem;
+  background: var(--cor);
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.3;
+  transform: rotate(-2deg);
+}
+.rotulo-abaixo .marcador-rotulo { top: calc(var(--anel, 5.6rem) * .35 + .3rem); }
+.rotulo-acima .marcador-rotulo { bottom: calc(var(--anel, 5.6rem) * .35 + .3rem); }
+
+/* Perguntas ---------------------------------------------------------- */
+
+.opcoes { display: flex; flex-direction: column; gap: .75rem; }
+.opcao {
+  width: 100%;
+  min-height: 4rem;
+  padding: .9rem 1.1rem;
+  border: 2px solid var(--tinta);
+  border-radius: .6rem;
+  background: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: left;
+}
+.opcao:active:not(:disabled) { background: var(--azul-claro); }
+.opcao:disabled { cursor: default; }
+.opcao-certa { border-color: var(--certo); background: var(--certo-claro); }
+.opcao-errada { border-color: var(--caneta); background: var(--caneta-clara); }
+.opcao-dica { border-color: var(--certo); background: var(--marca-texto); } /* a resposta certa, grifada */
+
+/* Faixa fixa embaixo: o botão para continuar fica sempre ao alcance do dedo. */
+.rodape {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  padding: .9rem 1rem calc(.9rem + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 3px solid var(--tinta);
+}
+.rodape.certo { background: var(--certo-claro); border-top-color: var(--certo); }
+.rodape.errado { background: var(--caneta-clara); border-top-color: var(--caneta); }
+/* Só a faixa que responde a uma resposta entra deslizando; a de "Continuar" já fica no lugar. */
+.rodape.certo, .rodape.errado { animation: subir .22s ease-out both; }
+@keyframes subir { from { transform: translateY(100%); } }
+
+.rodape-conteudo { display: flex; flex-direction: column; gap: .75rem; }
+.rodape-linha { display: flex; gap: .75rem; }
+.rodape-linha .botao-primario { flex: 1; }
+.rodape-linha .botao-contorno { width: auto; flex: none; }
+.recado { font-size: 1.2rem; font-weight: 800; line-height: 1.35; }
+.certo .recado { color: var(--certo); }
+.errado .recado { color: var(--caneta-escura); }
+
+/* Carregando --------------------------------------------------------- */
+
+.carregando { align-items: center; text-align: center; justify-content: center; min-height: 12rem; }
+.girando {
+  width: 2.8rem;
+  height: 2.8rem;
+  border: .3rem solid var(--pauta-forte);
+  border-top-color: var(--azul);
+  border-radius: 50%;
+  animation: girar .9s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Início: buscar por voz e escolher o aplicativo ---------------------------- */
+.busca { display: flex; flex-direction: column; gap: .8rem; margin: 1rem 0 0; }
+.botao-voz { min-height: 4.6rem; font-size: 1.35rem; gap: .7rem; position: relative; }
+.botao-voz svg { width: 1.9rem; height: 1.9rem; }
+.botao-voz.ouvindo { background: var(--caneta); box-shadow: 0 4px 0 var(--caneta-escura); animation: pulsar 1.2s ease-in-out infinite; }
+@keyframes pulsar { 50% { box-shadow: 0 4px 0 var(--caneta-escura), 0 0 0 .6rem var(--caneta-clara); } }
+.busca-aviso { min-height: 1.4rem; margin: 0; font-weight: 700; color: var(--azul-escuro); line-height: 1.4; }
+.busca-aviso:empty { display: none; }
+.busca-rotulo { display: block; margin-bottom: .35rem; font-size: 1.05rem; font-weight: 800; }
+.busca-compacta { margin-top: 1.4rem; }
+
+.apps { display: flex; flex-direction: column; gap: .9rem; margin-top: 1.6rem; }
+.app-cartao {
+  display: flex; align-items: center; gap: 1.1rem; width: 100%; text-align: left; cursor: pointer;
+  padding: 1.1rem 1rem; background: var(--folha); border: 3px solid var(--tinta); border-radius: 1.4rem;
+  box-shadow: 0 5px 0 var(--tinta);
+}
+.app-cartao:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--tinta); background: var(--marca-texto); }
+@media (hover: hover) { .app-cartao:hover { background: var(--marca-texto); } }
+.app-cartao .icone-app { width: 5rem; flex: none; }
+.app-cartao .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.app-cartao strong { font: 700 1.7rem/1.2 var(--serifa); }
+.app-cartao small { font-size: 1.05rem; color: var(--tinta-suave); font-weight: 600; }
+.app-cartao .feita { color: var(--certo); font-weight: 800; }
+.app-cartao .seta { width: 1.7rem; color: var(--tinta-suave); flex: none; }
+
+.titulo-do-app { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 .3rem; }
+.titulo-do-app .icone-app { width: 4rem; flex: none; }
+.titulo-do-app h1, .titulo-busca { font: 700 2rem/1.2 var(--serifa); margin: 0; }
+.titulo-busca { margin-top: .6rem; }
+.ou-escolha { margin: 1.6rem 0 -.8rem; font-weight: 700; }
+.titulo-do-app + .suave { margin-bottom: 1rem; }
+@media (prefers-reduced-motion: reduce) { .botao-voz.ouvindo { animation: none; } }
+
+/* Detector de golpe ------------------------------------------------------- */
+.cartao-golpe { margin-top: 1.4rem; border-color: var(--caneta-escura); box-shadow: 0 5px 0 var(--caneta-escura); background: var(--caneta-clara); }
+.cartao-golpe strong { font-size: 1.4rem; }
+.golpe-form { display: flex; flex-direction: column; gap: .8rem; margin-top: 1rem; }
+textarea {
+  width: 100%; font: inherit; font-size: 1.15rem; line-height: 1.5; padding: .8rem 1rem; resize: vertical; min-height: 9rem;
+  background: #fff; color: var(--tinta); border: 3px solid var(--pauta-forte); border-radius: 1rem;
+}
+textarea:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 .3rem var(--azul-claro); }
+.golpe-resultado { margin-top: 1.2rem; scroll-margin-top: 1rem; padding-bottom: 6rem; }
+.golpe-caixa { border: 3px solid var(--tinta); border-radius: 1.2rem; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
+.golpe-caixa h2 { margin: 0; font: 700 1.6rem/1.25 var(--serifa); }
+.golpe-caixa p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.golpe-caixa.golpe { background: var(--caneta-clara); border-color: var(--caneta-escura); }
+.golpe-caixa.golpe h2 { color: var(--caneta-escura); }
+.golpe-caixa.suspeita { background: #fff6d6; border-color: #8a5a00; }
+.golpe-caixa.suspeita h2 { color: #6b4500; }
+.golpe-caixa.normal { background: var(--certo-claro); border-color: var(--certo); }
+.golpe-caixa.normal h2 { color: var(--certo); }
+.pequeno { font-size: 1rem; margin-top: .8rem; }
+
+/* v5: ajuda inteligente, conta, código de recuperação ----------------------- */
+[hidden] { display: none !important; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.botao-camera { cursor: pointer; text-align: center; margin-top: .6rem; }
+.botao-camera:focus-within { outline: .25rem solid var(--azul); outline-offset: .2rem; }
+.ajuda-ia { margin-top: .8rem; border-top: 2px dashed var(--pauta-forte); padding-top: .4rem; }
+.ajuda-form { display: flex; flex-direction: column; gap: .7rem; margin-top: .6rem; }
+.ajuda-botoes { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+.ajuda-botoes .botao { flex: 1 1 8rem; }
+.ajuda-botoes .ouvindo { background: var(--caneta-clara); border-color: var(--caneta); color: var(--caneta-escura); }
+.resposta-ia { margin-top: .8rem; background: var(--azul-claro); border: 3px solid var(--azul); border-radius: 1.2rem; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .6rem; }
+.resposta-ia .texto { margin: 0; }
+.cartao-foto { margin-top: 1rem; border-color: var(--azul-escuro); background: var(--azul-claro); box-shadow: 0 5px 0 var(--azul-escuro); }
+.cartao-foto strong { font-size: 1.4rem; }
+
+.rodape-da-casa { margin: 1.6rem auto 6rem; display: block; }
+.codigo-grande { font: 700 2.6rem/1.2 var(--serifa); letter-spacing: .12em; margin: .6rem 0; padding: 1rem; background: var(--marca-texto); border: 3px solid var(--tinta); border-radius: 1.2rem; text-align: center; }
+.conta-confirmar { margin-top: 1rem; padding: 1rem; border: 3px solid var(--tinta); border-radius: 1.2rem; background: #fff; }
+.conta-form { display: flex; flex-direction: column; gap: .7rem; }
+.privacidade { margin-top: 2rem; }
+.privacidade h2 { font: 700 1.4rem/1.3 var(--serifa); margin: 1.4rem 0 .4rem; }
+.botao-erro-contorno { background: transparent; color: var(--caneta-escura); border: 3px solid var(--caneta-escura); }
+
+/* AV2: favoritos em botão independente, com foco acessível. */
+.linha-aula { position: relative; width: 100%; }
+.linha-aula .aula-item { width: 100%; padding-right: 3.8rem; }
+.botao-favorito { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); border: 2px solid #1b3f9c; border-radius: .75rem; color: #1b3f9c; background: #fff; min-width: 2.8rem; min-height: 2.8rem; font-size: 1.5rem; cursor: pointer; }
+.botao-favorito:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+.botao-favorito[aria-pressed="true"] { background: #e9efff; }

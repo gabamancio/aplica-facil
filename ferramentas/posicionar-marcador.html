@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posicionar o marcador</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; color: #1c2230; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  p { margin: .25rem 0 1rem; color: #50586a; }
+  #quadro { position: relative; display: none; width: fit-content; max-width: 100%; margin: 1rem 0; cursor: crosshair; border: 2px solid #1c2230; }
+  #quadro img { display: block; max-width: 100%; height: auto; }
+  #ponto { position: absolute; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border: 4px solid #c4202a; border-radius: 50%; box-shadow: 0 0 0 3px #fff; pointer-events: none; display: none; }
+  #saida { display: none; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  code { padding: .4rem .6rem; background: #eef1f6; border-radius: .4rem; font-size: 1.05rem; }
+  button { font: inherit; padding: .45rem .9rem; border: 2px solid #1b3f9c; background: #fff; color: #1b3f9c; border-radius: .5rem; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Posicionar o marcador</h1>
+  <p>Escolha o print de tela e clique em cima do botão ou ícone que a pessoa deve tocar. Copie o resultado para o <code>aulas.js</code>.</p>
+  <input type="file" id="arquivo" accept="image/*">
+
+  <div id="quadro"><img id="imagem" alt="Print escolhido"><div id="ponto"></div></div>
+
+  <div id="saida"><code id="texto"></code><button type="button" id="copiar">Copiar</button><span id="aviso" role="status"></span></div>
+
+<script>
+  const arquivo = document.getElementById('arquivo');
+  const quadro = document.getElementById('quadro');
+  const imagem = document.getElementById('imagem');
+  const ponto = document.getElementById('ponto');
+  const saida = document.getElementById('saida');
+  const texto = document.getElementById('texto');
+  const aviso = document.getElementById('aviso');
+
+  arquivo.addEventListener('change', () => {
+    const escolhido = arquivo.files[0];
+    if (!escolhido) return;
+    imagem.src = URL.createObjectURL(escolhido);
+    quadro.style.display = 'block';
+    ponto.style.display = saida.style.display = 'none';
+  });
+
+  quadro.addEventListener('click', evento => {
+    const caixa = imagem.getBoundingClientRect();
+    const x = Math.round(((evento.clientX - caixa.left) / caixa.width) * 100);
+    const y = Math.round(((evento.clientY - caixa.top) / caixa.height) * 100);
+    ponto.style.left = `${evento.clientX - caixa.left}px`;
+    ponto.style.top = `${evento.clientY - caixa.top}px`;
+    ponto.style.display = 'block';
+    texto.textContent = `marcador: { x: ${x}, y: ${y}, texto: 'Toque aqui' }`;
+    saida.style.display = 'flex';
+    aviso.textContent = '';
+  });
+
+  document.getElementById('copiar').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(texto.textContent);
+      aviso.textContent = 'Copiado.';
+    } catch {
+      const faixa = document.createRange();
+      faixa.selectNodeContents(texto);
+      getSelection().removeAllRanges();
+      getSelection().addRange(faixa);
+      aviso.textContent = 'Selecionado: aperte Ctrl+C.';
+    }
+  });
+</script>
+</body>
+</html>
